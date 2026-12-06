@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "RhinoTenders Data API (Sandbox & Production)",
+    "description": "Official Postman collection for the RhinoTenders Read-Only Data API. Docs: https://rhinotenders.com/developers",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.rhinotenders.com/api/v1/sandbox"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "tender_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /status",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/status"
+      }
+    },
+    {
+      "name": "GET /tenders/filters",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/tenders/filters"
+      }
+    },
+    {
+      "name": "GET /organizations",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/organizations?per_page=20"
+      }
+    },
+    {
+      "name": "GET /tenders (International)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/tenders?tender_type=International&per_page=20"
+      }
+    },
+    {
+      "name": "GET /tenders/{id}",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{base_url}}/tenders/{{tender_id}}"
+      }
+    }
+  ]
+}
